@@ -11,9 +11,8 @@ describe("app shell routing", () => {
 
     render(<App />);
 
-    expect(
-      screen.getByRole("heading", { name: "Pattern Editor" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Crochet Teaching Studio" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Radial pattern grid" })).toBeInTheDocument();
   });
 
   it("navigates from editor to tutorial", async () => {
@@ -23,7 +22,7 @@ describe("app shell routing", () => {
 
     render(<App />);
 
-    await user.click(screen.getByRole("link", { name: "Start Tutorial" }));
+    await user.click(screen.getByRole("button", { name: /Start Tutorial/i }));
 
     expect(screen.getByRole("heading", { name: "Tutorial" })).toBeInTheDocument();
   });

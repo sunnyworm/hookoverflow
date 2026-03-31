@@ -18,6 +18,22 @@
     "hookSize": "鉤針尺寸",
     "yarnWeight": "毛線粗細"
   },
+  "templates": {
+    "title": "範本",
+    "solid": "純色",
+    "solidDesc": "用單一顏色填滿所有針目。",
+    "concentricRings": "同心圓",
+    "concentricRingsDesc": "每一圈交替使用不同顏色。",
+    "stripes": "條紋",
+    "stripesDesc": "在同一圈內逐針交替顏色。",
+    "checkerboard": "棋盤格",
+    "checkerboardDesc": "每圈錯位交替顏色。",
+    "spiral": "螺旋",
+    "spiralDesc": "跨越多圈形成漸進式色彩螺旋。"
+  },
+  "tooltip": {
+    "cellInfo": "第 {{round}} 圈，第 {{stitch}} 針（{{type}}）"
+  },
   "actions": {
     "preview": "預覽",
     "clear": "清除",

@@ -18,6 +18,22 @@
     "hookSize": "Hook Size",
     "yarnWeight": "Yarn Weight"
   },
+  "templates": {
+    "title": "Templates",
+    "solid": "Solid",
+    "solidDesc": "Fill all stitches with one color.",
+    "concentricRings": "Concentric Rings",
+    "concentricRingsDesc": "Alternate colors by round.",
+    "stripes": "Stripes",
+    "stripesDesc": "Alternate colors stitch by stitch.",
+    "checkerboard": "Checkerboard",
+    "checkerboardDesc": "Offset alternating stitches each round.",
+    "spiral": "Spiral",
+    "spiralDesc": "Create a gradual color spiral across rounds."
+  },
+  "tooltip": {
+    "cellInfo": "Round {{round}}, Stitch {{stitch}} ({{type}})"
+  },
   "actions": {
     "preview": "Preview",
     "clear": "Clear",
