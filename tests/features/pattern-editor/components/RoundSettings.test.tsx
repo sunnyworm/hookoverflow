@@ -79,4 +79,18 @@ describe("RoundSettings", () => {
     await userEvent.type(input, "0");
     expect(onRoundCountChange).toHaveBeenCalledWith(1);
   });
+
+  it("associates the rounds label with the input", () => {
+    render(
+      <RoundSettings
+        roundCount={6}
+        totalStitches={126}
+        hookSize="3.0mm"
+        yarnWeight="Medium"
+        onRoundCountChange={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByLabelText("Rounds")).toHaveValue(6);
+  });
 });

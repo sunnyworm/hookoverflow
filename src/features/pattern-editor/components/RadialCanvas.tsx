@@ -1,7 +1,12 @@
-import { useRef, useEffect, useCallback, useMemo } from "react";
+import { useRef, useEffect, useCallback, useMemo, useState } from "react";
 import type { MouseEvent } from "react";
 import type { PatternDefinition } from "@/shared/types/pattern";
-import { drawRadialGrid, useRadialGrid, type CellHit } from "../hooks/useRadialGrid";
+import {
+  drawRadialGrid,
+  useRadialGrid,
+  type CellHit,
+  type RadialGridConfig,
+} from "../hooks/useRadialGrid";
 import { useCanvasInteraction } from "../hooks/useCanvasInteraction";
 import { getIncreasePositions } from "@/shared/utils/roundCalculation";
 
@@ -22,6 +27,13 @@ export function RadialCanvas({
 }: RadialCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { getConfig } = useRadialGrid(pattern);
+  const [config, setConfig] = useState<RadialGridConfig>({
+    centerX: width / 2,
+    centerY: height / 2,
+    innerRadius: 30,
+    ringWidth: 25,
+    rounds: pattern.rounds.length,
+  });
 
   const increasePositions = useMemo(() => {
     const positions = new Map<number, number[]>();
@@ -36,20 +48,9 @@ export function RadialCanvas({
     return positions;
   }, [pattern.rounds.length]);
 
-  const config = canvasRef.current
-    ? getConfig(canvasRef.current)
-    : {
-        centerX: width / 2,
-        centerY: height / 2,
-        innerRadius: 30,
-        ringWidth: 25,
-        rounds: pattern.rounds.length,
-      };
-
   const {
     hoveredCell,
     handleMouseMove,
-    handleClick,
     handleMouseDown,
     handleMouseUp,
     handleMouseLeave,
@@ -57,6 +58,15 @@ export function RadialCanvas({
     config,
     onCellClick,
   });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) {
+      return;
+    }
+
+    setConfig(getConfig(canvas));
+  }, [getConfig, width, height]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -104,18 +114,6 @@ export function RadialCanvas({
     [getCanvasCoordinates, handleMouseMove],
   );
 
-  const handleCanvasClick = useCallback(
-    (event: MouseEvent<HTMLCanvasElement>) => {
-      const coordinates = getCanvasCoordinates(event);
-      if (!coordinates) {
-        return;
-      }
-
-      handleClick(coordinates.x, coordinates.y);
-    },
-    [getCanvasCoordinates, handleClick],
-  );
-
   const handleCanvasMouseDown = useCallback(
     (event: MouseEvent<HTMLCanvasElement>) => {
       const coordinates = getCanvasCoordinates(event);
@@ -141,7 +139,6 @@ export function RadialCanvas({
       aria-label="Radial pattern grid"
       className="cursor-crosshair"
       onMouseMove={handleCanvasMouseMove}
-      onClick={handleCanvasClick}
       onMouseDown={handleCanvasMouseDown}
       onMouseUp={handleCanvasMouseUp}
       onMouseLeave={handleMouseLeave}

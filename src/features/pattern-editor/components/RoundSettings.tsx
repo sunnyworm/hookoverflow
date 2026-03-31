@@ -40,8 +40,11 @@ export function RoundSettings({
     <div className="rounded-lg border border-gray-200 bg-white p-4">
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-gray-700">{t("settings.rounds")}</label>
+          <label htmlFor="round-count" className="text-sm font-medium text-gray-700">
+            {t("settings.rounds")}
+          </label>
           <input
+            id="round-count"
             type="number"
             min={1}
             max={20}
