@@ -28,3 +28,13 @@ vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
     return null;
   }) as typeof HTMLCanvasElement.prototype.getContext,
 );
+
+class ResizeObserverMock implements ResizeObserver {
+  observe() {}
+
+  unobserve() {}
+
+  disconnect() {}
+}
+
+globalThis.ResizeObserver = ResizeObserverMock;
