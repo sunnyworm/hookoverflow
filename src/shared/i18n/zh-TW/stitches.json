@@ -1,0 +1,36 @@
+{
+  "types": {
+    "ch": {
+      "name": "鎖針",
+      "abbr": "ch",
+      "description": "基本鎖針"
+    },
+    "sl_st": {
+      "name": "引拔針",
+      "abbr": "sl st",
+      "description": "平面連接針"
+    },
+    "sc": {
+      "name": "短針",
+      "abbr": "sc",
+      "description": "基本鉤針針法"
+    },
+    "hdc": {
+      "name": "中長針",
+      "abbr": "hdc",
+      "description": "中等高度針法"
+    },
+    "dc": {
+      "name": "長針",
+      "abbr": "dc",
+      "description": "高針法"
+    }
+  },
+  "steps": {
+    "insert": "將鉤針插入針目",
+    "yarnOver": "繞線",
+    "pullThrough": "拉出",
+    "pullThroughAll": "一次拉過所有線圈",
+    "pullThrough2": "拉過兩個線圈"
+  }
+}

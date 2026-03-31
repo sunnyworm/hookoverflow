@@ -1,0 +1,36 @@
+{
+  "progress": {
+    "round": "Round {{current}} of {{total}}",
+    "stitch": "Stitch {{current}} of {{total}}",
+    "complete": "Pattern Complete!",
+    "percentDone": "{{percent}}% done"
+  },
+  "steps": {
+    "magicRing": "Make a magic ring",
+    "roundStart": "Starting Round {{round}}: {{stitchCount}} stitches (increase every {{interval}} stitches)",
+    "normalStitch": "{{stitchName}} ({{abbr}}) in next stitch — Color: {{color}}",
+    "increase": "Increase: 2 {{stitchName}} ({{abbr}}) in same stitch — Color: {{color}}",
+    "colorChange": "Color change: Switch from {{fromColor}} to {{toColor}} on last pull-through",
+    "roundJoinSpiral": "Continue spiraling — place stitch marker at round start",
+    "roundJoinSlipStitch": "Slip stitch to first stitch to close round",
+    "finishing": "Cut yarn, pull tight, weave in ends"
+  },
+  "controls": {
+    "prevStep": "Previous Step",
+    "nextStep": "Next Step",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "speed": "Speed",
+    "slow": "Slow",
+    "normal": "Normal",
+    "fast": "Fast"
+  },
+  "settings": {
+    "title": "Tutorial Settings",
+    "autoPlay": "Auto-play 3D animation",
+    "showText": "Show text descriptions",
+    "roundPause": "Pause at round start",
+    "speedLabel": "Animation speed"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "types": {
+    "ch": {
+      "name": "Chain",
+      "abbr": "ch",
+      "description": "Basic chain stitch"
+    },
+    "sl_st": {
+      "name": "Slip Stitch",
+      "abbr": "sl st",
+      "description": "Flat joining stitch"
+    },
+    "sc": {
+      "name": "Single Crochet",
+      "abbr": "sc",
+      "description": "Basic crochet stitch"
+    },
+    "hdc": {
+      "name": "Half Double Crochet",
+      "abbr": "hdc",
+      "description": "Medium height stitch"
+    },
+    "dc": {
+      "name": "Double Crochet",
+      "abbr": "dc",
+      "description": "Tall stitch"
+    }
+  },
+  "steps": {
+    "insert": "Insert hook into stitch",
+    "yarnOver": "Yarn over",
+    "pullThrough": "Pull through",
+    "pullThroughAll": "Pull through all loops",
+    "pullThrough2": "Pull through 2 loops"
+  }
+}

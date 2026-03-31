@@ -1,0 +1,37 @@
+{
+  "app": {
+    "title": "鉤針教學工作室",
+    "editor": "圖案編輯器",
+    "tutorial": "教學模式",
+    "backToEditor": "返回編輯器",
+    "startTutorial": "開始教學"
+  },
+  "palette": {
+    "title": "色板",
+    "addColor": "新增顏色",
+    "removeColor": "移除",
+    "color": "顏色 {{index}}"
+  },
+  "settings": {
+    "rounds": "圈數",
+    "totalStitches": "總針數",
+    "hookSize": "鉤針尺寸",
+    "yarnWeight": "毛線粗細"
+  },
+  "actions": {
+    "preview": "預覽",
+    "clear": "清除",
+    "save": "儲存",
+    "reset": "重置"
+  },
+  "language": {
+    "label": "語言",
+    "en": "English",
+    "zhTW": "繁體中文"
+  },
+  "tabs": {
+    "pattern": "圖案",
+    "3d": "3D",
+    "instructions": "說明"
+  }
+}

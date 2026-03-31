@@ -1,0 +1,36 @@
+{
+  "progress": {
+    "round": "第 {{current}} 圈（共 {{total}} 圈）",
+    "stitch": "第 {{current}} 針（共 {{total}} 針）",
+    "complete": "圖案完成！",
+    "percentDone": "已完成 {{percent}}%"
+  },
+  "steps": {
+    "magicRing": "製作魔法環（輪狀起針）",
+    "roundStart": "開始第 {{round}} 圈：共 {{stitchCount}} 針（每 {{interval}} 針加針一次）",
+    "normalStitch": "{{stitchName}}（{{abbr}}）鉤入下一針目 — 顏色：{{color}}",
+    "increase": "加針：在同一針目鉤 2 個{{stitchName}}（{{abbr}}） — 顏色：{{color}}",
+    "colorChange": "換色：在最後一次拉線時從{{fromColor}}換成{{toColor}}",
+    "roundJoinSpiral": "繼續螺旋鉤織 — 在圈的起點放置記號扣",
+    "roundJoinSlipStitch": "引拔針連接到第一針以閉合圈",
+    "finishing": "剪線、拉緊、藏線頭"
+  },
+  "controls": {
+    "prevStep": "上一步",
+    "nextStep": "下一步",
+    "play": "播放",
+    "pause": "暫停",
+    "replay": "重播",
+    "speed": "速度",
+    "slow": "慢速",
+    "normal": "正常",
+    "fast": "快速"
+  },
+  "settings": {
+    "title": "教學設定",
+    "autoPlay": "自動播放 3D 動畫",
+    "showText": "顯示文字說明",
+    "roundPause": "每圈開始時暫停",
+    "speedLabel": "動畫速度"
+  }
+}

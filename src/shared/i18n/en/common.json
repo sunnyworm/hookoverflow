@@ -1,0 +1,37 @@
+{
+  "app": {
+    "title": "Crochet Teaching Studio",
+    "editor": "Pattern Editor",
+    "tutorial": "Tutorial",
+    "backToEditor": "Back to Editor",
+    "startTutorial": "Start Tutorial"
+  },
+  "palette": {
+    "title": "Color Palette",
+    "addColor": "Add Color",
+    "removeColor": "Remove",
+    "color": "Color {{index}}"
+  },
+  "settings": {
+    "rounds": "Rounds",
+    "totalStitches": "Total Stitches",
+    "hookSize": "Hook Size",
+    "yarnWeight": "Yarn Weight"
+  },
+  "actions": {
+    "preview": "Preview",
+    "clear": "Clear",
+    "save": "Save",
+    "reset": "Reset"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "zhTW": "繁體中文"
+  },
+  "tabs": {
+    "pattern": "Pattern",
+    "3d": "3D",
+    "instructions": "Instructions"
+  }
+}
