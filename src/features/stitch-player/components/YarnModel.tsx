@@ -14,13 +14,15 @@ export function YarnModel({
   radius = 0.06,
 }: YarnModelProps) {
   const geometry = useMemo(() => {
+    if (controlPoints.length < 2) return null;
+
     const points = controlPoints.map((point) => new Vector3(...point));
     const curve = new CatmullRomCurve3(points, false, "catmullrom", 0.5);
 
     return new TubeGeometry(curve, Math.max(16, controlPoints.length * 8), radius, 10, false);
   }, [controlPoints, radius]);
 
-  if (controlPoints.length < 2) {
+  if (!geometry) {
     return null;
   }
 

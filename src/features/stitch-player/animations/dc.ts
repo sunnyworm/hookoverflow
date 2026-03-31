@@ -55,7 +55,7 @@ export const dcAnimation: StitchAnimation = {
 export const dcColorAnimation: StitchAnimation = {
   id: "dc_color",
   hasColorChange: true,
-  totalDuration: 5.0,
+  totalDuration: 4.8,
   steps: [
     ...dcAnimation.steps.slice(0, 4),
     {

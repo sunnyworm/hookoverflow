@@ -71,7 +71,7 @@ function getInterpolatedKeyframe(step: AnimationStep | null, stepProgress: numbe
   }
 
   const segmentDuration = endFrame.time - startFrame.time;
-  const localProgress = segmentDuration === 0 ? 0 : (scaledTime - startFrame.time) / segmentDuration;
+  const localProgress = segmentDuration === 0 ? 0 : Math.max(0, Math.min(1, (scaledTime - startFrame.time) / segmentDuration));
 
   return {
     hookPosition: interpolateTuple(startFrame.hookPosition, endFrame.hookPosition, localProgress),
