@@ -24,6 +24,7 @@ export function TutorialView() {
   const [autoPlay, setAutoPlay] = useState(true);
   const [showText, setShowText] = useState(true);
   const [roundPause, setRoundPause] = useState(true);
+  const [mobileTab, setMobileTab] = useState<"pattern" | "3d" | "instructions">("3d");
   const restoredRef = useRef(false);
 
   const clampedStepIndex = useMemo(
@@ -32,7 +33,7 @@ export function TutorialView() {
   );
   const currentStep = steps[clampedStepIndex] ?? null;
 
-  const { savedStepIndex, clearProgress } = useTutorialProgress({
+  const { savedStepIndex } = useTutorialProgress({
     patternId: pattern.id,
     currentStepIndex: clampedStepIndex,
     totalSteps: steps.length,
@@ -158,9 +159,11 @@ export function TutorialView() {
   );
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="space-y-4">
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <>
+      {/* Desktop Layout */}
+      <div className="hidden md:flex flex-col gap-4 lg:flex-row">
+        {/* Left: Pattern grid */}
+        <div className="lg:w-1/3 space-y-4">
           <div className="flex items-center justify-center rounded-lg border border-gray-200 bg-white p-4">
             <RadialCanvas
               pattern={pattern}
@@ -170,67 +173,160 @@ export function TutorialView() {
               height={500}
             />
           </div>
+          <ProgressBar
+            currentStep={clampedStepIndex}
+            totalSteps={steps.length}
+            completedRounds={completedRounds}
+            totalRounds={pattern.rounds.length}
+          />
+        </div>
+        
+        {/* Center: 3D player */}
+        <div className="flex-1 space-y-4">
           <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
             <StitchScene
               step={player.currentStep}
               stepProgress={stepProgress}
               yarnColor={yarnColorA}
               yarnBColor={yarnColorB}
-              className="h-[500px]"
+              className="h-[500px] w-full"
             />
           </div>
+          <PlaybackControls
+            stepDescriptionKey={currentStep?.textInstruction ?? null}
+            currentStepIndex={player.currentStepIndex}
+            totalSteps={player.totalSteps}
+            state={player.state}
+            speed={player.speed}
+            onPrevStep={handlePrevAnimationStep}
+            onNextStep={handleNextAnimationStep}
+            onPlayPause={player.state === "playing" ? player.pause : player.play}
+            onReplay={handleReplay}
+            onSpeedChange={player.setSpeed}
+          />
         </div>
-
-        <ProgressBar
-          currentStep={clampedStepIndex}
-          totalSteps={steps.length}
-          completedRounds={completedRounds}
-          totalRounds={pattern.rounds.length}
-        />
-
-        <StepNavigator
-          currentStep={clampedStepIndex}
-          totalSteps={steps.length}
-          onPrev={handlePrev}
-          onNext={handleNext}
-        />
-
-        <PlaybackControls
-          stepDescriptionKey={currentStep?.textInstruction ?? null}
-          currentStepIndex={player.currentStepIndex}
-          totalSteps={player.totalSteps}
-          state={player.state}
-          speed={player.speed}
-          onPrevStep={handlePrevAnimationStep}
-          onNextStep={handleNextAnimationStep}
-          onPlayPause={player.state === "playing" ? player.pause : player.play}
-          onReplay={handleReplay}
-          onSpeedChange={player.setSpeed}
-        />
-
-        {showText ? <StepDescription step={currentStep} /> : null}
+        
+        {/* Right: Step info + controls */}
+        <div className="space-y-4 lg:w-1/4">
+          {showText && currentStep && <StepDescription step={currentStep} />}
+          <StepNavigator
+            currentStep={clampedStepIndex}
+            totalSteps={steps.length}
+            onPrev={handlePrev}
+            onNext={handleNext}
+          />
+          <TutorialSettings
+            autoPlay={autoPlay}
+            showText={showText}
+            roundPause={roundPause}
+            speed={player.speed}
+            onAutoPlayChange={setAutoPlay}
+            onShowTextChange={setShowText}
+            onRoundPauseChange={setRoundPause}
+            onSpeedChange={player.setSpeed}
+          />
+        </div>
       </div>
 
-      <div className="space-y-4">
-        <TutorialSettings
-          autoPlay={autoPlay}
-          showText={showText}
-          roundPause={roundPause}
-          speed={player.speed}
-          onAutoPlayChange={setAutoPlay}
-          onShowTextChange={setShowText}
-          onRoundPauseChange={setRoundPause}
-          onSpeedChange={player.setSpeed}
-        />
-
-        <button
-          type="button"
-          onClick={clearProgress}
-          className="w-full rounded border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-        >
-          Clear saved progress
-        </button>
+      {/* Mobile Layout */}
+      <div className="md:hidden flex flex-col pb-16">
+        <div className="p-2 space-y-4">
+          {mobileTab === "pattern" && (
+            <>
+              <div className="flex items-center justify-center rounded-lg border border-gray-200 bg-white p-4">
+                <RadialCanvas
+                  pattern={pattern}
+                  onCellClick={handleCanvasClick}
+                  highlightCell={highlightCell}
+                  width={500}
+                  height={500}
+                />
+              </div>
+              <ProgressBar
+                currentStep={clampedStepIndex}
+                totalSteps={steps.length}
+                completedRounds={completedRounds}
+                totalRounds={pattern.rounds.length}
+              />
+            </>
+          )}
+          {mobileTab === "3d" && (
+            <>
+              <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+                <StitchScene
+                  step={player.currentStep}
+                  stepProgress={stepProgress}
+                  yarnColor={yarnColorA}
+                  yarnBColor={yarnColorB}
+                  className="h-[300px] w-full"
+                />
+              </div>
+              <PlaybackControls
+                stepDescriptionKey={currentStep?.textInstruction ?? null}
+                currentStepIndex={player.currentStepIndex}
+                totalSteps={player.totalSteps}
+                state={player.state}
+                speed={player.speed}
+                onPrevStep={handlePrevAnimationStep}
+                onNextStep={handleNextAnimationStep}
+                onPlayPause={player.state === "playing" ? player.pause : player.play}
+                onReplay={handleReplay}
+                onSpeedChange={player.setSpeed}
+              />
+            </>
+          )}
+          {mobileTab === "instructions" && (
+            <>
+              {currentStep && <StepDescription step={currentStep} />}
+              <TutorialSettings
+                autoPlay={autoPlay}
+                showText={showText}
+                roundPause={roundPause}
+                speed={player.speed}
+                onAutoPlayChange={setAutoPlay}
+                onShowTextChange={setShowText}
+                onRoundPauseChange={setRoundPause}
+                onSpeedChange={player.setSpeed}
+              />
+            </>
+          )}
+        </div>
+        
+        {/* Step navigator always visible */}
+        <div className="px-2 py-1">
+          <StepNavigator
+            currentStep={clampedStepIndex}
+            totalSteps={steps.length}
+            onPrev={handlePrev}
+            onNext={handleNext}
+          />
+        </div>
+        
+        {/* Fixed bottom tab bar */}
+        <div className="fixed bottom-0 left-0 right-0 flex border-t border-gray-200 bg-white">
+          <button
+            type="button"
+            onClick={() => setMobileTab("pattern")}
+            className={`flex-1 py-3 text-center text-xs font-medium ${mobileTab === "pattern" ? "border-t-2 border-blue-600 text-blue-600" : "text-gray-500"}`}
+          >
+            🧶 Pattern
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab("3d")}
+            className={`flex-1 py-3 text-center text-xs font-medium ${mobileTab === "3d" ? "border-t-2 border-blue-600 text-blue-600" : "text-gray-500"}`}
+          >
+            🎬 3D
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab("instructions")}
+            className={`flex-1 py-3 text-center text-xs font-medium ${mobileTab === "instructions" ? "border-t-2 border-blue-600 text-blue-600" : "text-gray-500"}`}
+          >
+            📖 Instructions
+          </button>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
