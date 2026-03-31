@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { RadialCanvas } from "@/features/pattern-editor";
 import type { CellHit } from "@/features/pattern-editor/hooks/useRadialGrid";
 import {
@@ -15,17 +16,20 @@ import { useTutorialProgress } from "../hooks/useTutorialProgress";
 import { useTutorialSteps } from "../hooks/useTutorialSteps";
 
 export function TutorialView() {
+  const { t } = useTranslation("common");
   const pattern = usePatternStore((state) => state.pattern);
   const currentStepIndex = usePatternStore((state) => state.currentStepIndex);
   const goToStep = usePatternStore((state) => state.goToStep);
   const steps = useTutorialSteps(pattern);
   const player = useAnimationPlayer();
   const [stepProgress, setStepProgress] = useState(0);
+  const stepProgressRef = useRef(0);
   const [autoPlay, setAutoPlay] = useState(true);
   const [showText, setShowText] = useState(true);
   const [roundPause, setRoundPause] = useState(true);
   const [mobileTab, setMobileTab] = useState<"pattern" | "3d" | "instructions">("3d");
   const restoredRef = useRef(false);
+  const lastPatternIdRef = useRef(pattern.id);
 
   const clampedStepIndex = useMemo(
     () => Math.max(0, Math.min(currentStepIndex, Math.max(steps.length - 1, 0))),
@@ -40,6 +44,14 @@ export function TutorialView() {
     totalRounds: pattern.rounds.length,
   });
 
+  // Reset restore guard when pattern changes
+  useEffect(() => {
+    if (lastPatternIdRef.current !== pattern.id) {
+      lastPatternIdRef.current = pattern.id;
+      restoredRef.current = false;
+    }
+  }, [pattern.id]);
+
   useEffect(() => {
     if (restoredRef.current || savedStepIndex === null || steps.length === 0) {
       return;
@@ -51,6 +63,7 @@ export function TutorialView() {
 
   useEffect(() => {
     setStepProgress(0);
+    stepProgressRef.current = 0;
     player.loadAnimation(currentStep?.animationId ?? "");
   }, [currentStep?.animationId, player.loadAnimation]);
 
@@ -78,15 +91,17 @@ export function TutorialView() {
     }
 
     const durationMs = Math.max(1, (player.currentStep.duration * 1000) / player.speed);
-    const startedAt = performance.now() - stepProgress * durationMs;
+    const startedAt = performance.now() - stepProgressRef.current * durationMs;
     let frameId = 0;
 
     const advance = (timestamp: number) => {
       const nextProgress = Math.min(1, (timestamp - startedAt) / durationMs);
+      stepProgressRef.current = nextProgress;
       setStepProgress(nextProgress);
 
       if (nextProgress >= 1) {
         if (player.currentStepIndex < player.totalSteps - 1) {
+          stepProgressRef.current = 0;
           setStepProgress(0);
           player.nextStep();
           return;
@@ -109,30 +124,34 @@ export function TutorialView() {
     player.speed,
     player.state,
     player.totalSteps,
-    stepProgress,
   ]);
 
   const handlePrev = useCallback(() => {
+    stepProgressRef.current = 0;
     setStepProgress(0);
     goToStep(clampedStepIndex - 1);
   }, [clampedStepIndex, goToStep]);
 
   const handleNext = useCallback(() => {
+    stepProgressRef.current = 0;
     setStepProgress(0);
     goToStep(clampedStepIndex + 1);
   }, [clampedStepIndex, goToStep]);
 
   const handleReplay = useCallback(() => {
+    stepProgressRef.current = 0;
     setStepProgress(0);
     player.replay();
   }, [player]);
 
   const handlePrevAnimationStep = useCallback(() => {
+    stepProgressRef.current = 0;
     setStepProgress(0);
     player.prevStep();
   }, [player]);
 
   const handleNextAnimationStep = useCallback(() => {
+    stepProgressRef.current = 0;
     setStepProgress(0);
     player.nextStep();
   }, [player]);
@@ -309,21 +328,21 @@ export function TutorialView() {
             onClick={() => setMobileTab("pattern")}
             className={`flex-1 py-3 text-center text-xs font-medium ${mobileTab === "pattern" ? "border-t-2 border-blue-600 text-blue-600" : "text-gray-500"}`}
           >
-            🧶 Pattern
+            🧶 {t("tabs.pattern")}
           </button>
           <button
             type="button"
             onClick={() => setMobileTab("3d")}
             className={`flex-1 py-3 text-center text-xs font-medium ${mobileTab === "3d" ? "border-t-2 border-blue-600 text-blue-600" : "text-gray-500"}`}
           >
-            🎬 3D
+            🎬 {t("tabs.3d")}
           </button>
           <button
             type="button"
             onClick={() => setMobileTab("instructions")}
             className={`flex-1 py-3 text-center text-xs font-medium ${mobileTab === "instructions" ? "border-t-2 border-blue-600 text-blue-600" : "text-gray-500"}`}
           >
-            📖 Instructions
+            📖 {t("tabs.instructions")}
           </button>
         </div>
       </div>
